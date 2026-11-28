@@ -27,6 +27,20 @@
       "precision": 1.0,
       "false_positive_lines": 0,
       "findings": 3
+    },
+    "ruff": {
+      "recall_located": 0.42857142857142855,
+      "recall_verified": 0.0,
+      "precision": 1.0,
+      "false_positive_lines": 0,
+      "findings": 3
+    },
+    "pylint": {
+      "recall_located": 0.42857142857142855,
+      "recall_verified": 0.0,
+      "precision": 1.0,
+      "false_positive_lines": 0,
+      "findings": 3
     }
   },
   "agreement": [
@@ -37,6 +51,46 @@
       ],
       "kappa_caught": 0.15999999999999995,
       "jaccard_flagged_lines": 0.2857142857142857
+    },
+    {
+      "pair": [
+        "regex_heuristic",
+        "ruff"
+      ],
+      "kappa_caught": 0.15999999999999995,
+      "jaccard_flagged_lines": 0.2857142857142857
+    },
+    {
+      "pair": [
+        "regex_heuristic",
+        "pylint"
+      ],
+      "kappa_caught": 0.15999999999999995,
+      "jaccard_flagged_lines": 0.2857142857142857
+    },
+    {
+      "pair": [
+        "ast_lint",
+        "ruff"
+      ],
+      "kappa_caught": 1.0,
+      "jaccard_flagged_lines": 0.5
+    },
+    {
+      "pair": [
+        "ast_lint",
+        "pylint"
+      ],
+      "kappa_caught": 1.0,
+      "jaccard_flagged_lines": 0.5
+    },
+    {
+      "pair": [
+        "ruff",
+        "pylint"
+      ],
+      "kappa_caught": 1.0,
+      "jaccard_flagged_lines": 1.0
     }
   ],
   "per_case": {
@@ -409,6 +463,190 @@
             "line": 2,
             "message": "Identity comparison with a literal; use ==",
             "replacement": "    return role == \"admin\""
+          }
+        ]
+      },
+      "c07_clean_loop": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c08_int_division": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      }
+    },
+    "ruff": {
+      "c01_off_by_one": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c02_mutable_default": {
+        "located": true,
+        "verified": false,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 1,
+            "message": "B006: Do not use mutable data structures for argument defaults",
+            "replacement": null
+          }
+        ]
+      },
+      "c03_boundary": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c04_swallowed_exception": {
+        "located": true,
+        "verified": false,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 7,
+            "message": "S110: `try`-`except`-`pass` detected, consider logging the exception",
+            "replacement": null
+          }
+        ]
+      },
+      "c05_none_handling": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c06_is_literal": {
+        "located": true,
+        "verified": false,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 2,
+            "message": "F632: Use `==` to compare constant literals",
+            "replacement": null
+          }
+        ]
+      },
+      "c07_clean_loop": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c08_int_division": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      }
+    },
+    "pylint": {
+      "c01_off_by_one": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c02_mutable_default": {
+        "located": true,
+        "verified": false,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 1,
+            "message": "W0102: Dangerous default value [] as argument",
+            "replacement": null
+          }
+        ]
+      },
+      "c03_boundary": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c04_swallowed_exception": {
+        "located": true,
+        "verified": false,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 7,
+            "message": "W0718: Catching too general exception Exception",
+            "replacement": null
+          }
+        ]
+      },
+      "c05_none_handling": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c06_is_literal": {
+        "located": true,
+        "verified": false,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 2,
+            "message": "R0123: In 'role is 'admin'', use '==' when comparing constant literals not 'is' ('role == 'admin'')",
+            "replacement": null
           }
         ]
       },

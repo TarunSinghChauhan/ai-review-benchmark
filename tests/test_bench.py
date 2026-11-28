@@ -38,5 +38,12 @@ class Bench(unittest.TestCase):
         self.assertEqual(kappa([1, 0, 1, 0], [1, 0, 1, 0]), 1.0)
 
 
+    def test_linters_run_if_installed(self):
+        from bench import linters
+        for name in linters.available():
+            self.assertIn(name, self.res)
+            self.assertEqual(self.res[name]["c07_clean_loop"]["fp"], 0, name)
+
+
 if __name__ == "__main__":
     unittest.main()

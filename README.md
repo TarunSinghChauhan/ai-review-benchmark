@@ -3,6 +3,7 @@
 Runs several code reviewers on the same cases and checks, with code, what each caught or missed.
 
 ## Reproduce
+    pip install ruff pylint   # optional real-linter reviewers
     make repro            # tests + benchmark, stdlib only, deterministic
     ANTHROPIC_API_KEY=... python3 -m bench.run   # adds the optional `llm` reviewer
 
@@ -21,6 +22,7 @@ test and the reference fix passes. Reviewers only see `solution.py`.
 
 ## Reviewers
 `null` (floor), `oracle` (ceiling), `regex_heuristic` (noisy smells), `ast_lint` (precise rules),
+`ruff` and `pylint` (real linters, bug-focused rule sets in `bench/linters.py`, auto-skipped if not installed),
 `llm` (optional). Add one: write `review(source) -> list[Finding]` in `bench/reviewers.py` and register it in `bench/run.py`.
 
 ## Add a case

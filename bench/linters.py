@@ -26,33 +26,36 @@ class LinterError(RuntimeError):
     """A linter crashed or produced unusable output. Never treat this as 'no findings'."""
 
 
-def _run(cmd: list, src: str, failed) -> str:
+def _run(name: str, cmd: list, src: str, failed) -> str:
     with tempfile.TemporaryDirectory() as t:
         (Path(t) / "solution.py").write_text(src)
         r = subprocess.run(cmd + ["solution.py"], cwd=t, capture_output=True, text=True, timeout=60)
     # Both linters print a JSON list (even "[]") on success, so empty stdout means it did not run.
     if failed(r.returncode) or not r.stdout.strip():
-        raise LinterError(f"{cmd[2]} failed (exit {r.returncode}): {r.stderr.strip() or 'no output'}")
+        raise LinterError(f"{name} failed (exit {r.returncode}): {r.stderr.strip() or 'no output'}")
     return r.stdout
 
 
 def _parse(out: str, line_of, code_key: str, msg_key: str, name: str) -> list:
     try:
-        return [Finding(line_of(d), f"{d[code_key]}: {d[msg_key]}") for d in json.loads(out)]
+        data = json.loads(out)
+        if not isinstance(data, list):          # {} or "" must not read as "zero findings"
+            raise TypeError(f"expected a JSON list, got {type(data).__name__}")
+        return [Finding(line_of(d), f"{d[code_key]}: {d[msg_key]}") for d in data]
     except (ValueError, KeyError, TypeError) as e:
         raise LinterError(f"{name}: unparseable output ({e})")
 
 
 def ruff_reviewer(src: str) -> list:
     # ruff exits 0 (clean) or 1 (violations); 2+ means it could not run.
-    out = _run([sys.executable, "-m", "ruff", "check", "--output-format=json", "--no-cache",
+    out = _run("ruff", [sys.executable, "-m", "ruff", "check", "--output-format=json", "--no-cache",
                 "--isolated", f"--select={RUFF_SELECT}"], src, lambda rc: rc >= 2 or rc < 0)
     return _parse(out, lambda d: d["location"]["row"], "code", "message", "ruff")
 
 
 def pylint_reviewer(src: str) -> list:
     # pylint exit code is a bitmask: 1 = fatal, 32 = usage error. 2/4/8/16 just mean messages were found.
-    out = _run([sys.executable, "-m", "pylint", "--output-format=json", "--disable=all",
+    out = _run("pylint", [sys.executable, "-m", "pylint", "--output-format=json", "--disable=all",
                 f"--enable={PYLINT_ENABLE}", "--persistent=n"], src, lambda rc: rc < 0 or bool(rc & (1 | 32)))
     return _parse(out, lambda d: d["line"], "message-id", "message", "pylint")
 

@@ -50,12 +50,20 @@ class Bench(unittest.TestCase):
     def test_linter_failure_is_an_error_not_an_empty_list(self):
         import sys
         from bench import linters
-        with self.assertRaises(linters.LinterError):          # non-zero exit
-            linters._run([sys.executable, "-m", "x"], "", lambda rc: True)
+        # Non-zero exit WITH valid, non-empty stdout: only the exit-code check can catch this.
+        crash = [sys.executable, "-c", "import sys; print('[]'); sys.exit(2)"]
+        with self.assertRaises(linters.LinterError) as cm:
+            linters._run("mytool", crash, "", lambda rc: rc >= 2)
+        self.assertIn("mytool", str(cm.exception))
+        # An exit code the tool uses for "findings present" is not a failure.
+        findings = [sys.executable, "-c", "import sys; print('[]'); sys.exit(1)"]
+        self.assertEqual(linters._run("mytool", findings, "", lambda rc: rc >= 2).strip(), "[]")
         with self.assertRaises(linters.LinterError):          # exit 0 but no output
-            linters._run([sys.executable, "-c", "pass"], "", lambda rc: False)
-        with self.assertRaises(linters.LinterError):          # garbage output
-            linters._parse("not json", lambda d: 1, "c", "m", "x")
+            linters._run("mytool", [sys.executable, "-c", "pass"], "", lambda rc: False)
+        for bad in ("not json", "{}", '""', "null", "42"):    # anything that is not a JSON list
+            with self.assertRaises(linters.LinterError, msg=bad):
+                linters._parse(bad, lambda d: 1, "c", "m", "x")
+        self.assertEqual(linters._parse("[]", lambda d: 1, "c", "m", "x"), [])
 
 
 if __name__ == "__main__":

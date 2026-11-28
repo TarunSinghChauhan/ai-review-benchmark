@@ -5,6 +5,7 @@ import json
 import os
 from itertools import combinations
 
+from . import linters
 from . import reviewers as R
 from .core import ROOT, Finding, apply_patch, jaccard, kappa, load_cases, passes, score_case
 
@@ -30,6 +31,7 @@ def make_oracle(cases):
 def build_reviewers(cases):
     r = {"null": lambda s: [], "oracle": make_oracle(cases),
          "regex_heuristic": R.regex_heuristic, "ast_lint": R.ast_lint}
+    r.update(linters.available())
     if os.environ.get("ANTHROPIC_API_KEY"):
         r["llm"] = R.llm_reviewer
     return r

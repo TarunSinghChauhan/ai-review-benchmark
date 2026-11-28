@@ -32,7 +32,8 @@ def _run(name: str, cmd: list, src: str, failed) -> str:
         r = subprocess.run(cmd + ["solution.py"], cwd=t, capture_output=True, text=True, timeout=60)
     # Both linters print a JSON list (even "[]") on success, so empty stdout means it did not run.
     if failed(r.returncode) or not r.stdout.strip():
-        raise LinterError(f"{name} failed (exit {r.returncode}): {r.stderr.strip() or 'no output'}")
+        detail = r.stderr.strip() or r.stdout.strip()[:200] or "no output"
+        raise LinterError(f"{name} failed (exit {r.returncode}): {detail}")
     return r.stdout
 
 

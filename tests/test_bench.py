@@ -1,7 +1,7 @@
 import unittest
 
 from bench import reviewers as R
-from bench.core import kappa, load_cases
+from bench.core import Finding, kappa, load_cases
 from bench.run import aggregate, build_reviewers, evaluate, sanity
 
 
@@ -40,7 +40,10 @@ class Bench(unittest.TestCase):
 
     def test_linters_catch_known_bugs_and_stay_quiet_on_clean(self):
         from bench import linters
-        for name in linters.available():
+        names = list(linters.available())
+        if not names:
+            self.skipTest("ruff/pylint not installed")
+        for name in names:
             r = self.res[name]
             self.assertEqual(r["c07_clean_loop"]["fp"], 0, name)
             # A reviewer that always returns [] must fail here.
@@ -55,6 +58,7 @@ class Bench(unittest.TestCase):
         with self.assertRaises(linters.LinterError) as cm:
             linters._run("mytool", crash, "", lambda rc: rc >= 2)
         self.assertIn("mytool", str(cm.exception))
+        self.assertIn("[]", str(cm.exception))      # stdout is kept when stderr is empty
         # An exit code the tool uses for "findings present" is not a failure.
         findings = [sys.executable, "-c", "import sys; print('[]'); sys.exit(1)"]
         self.assertEqual(linters._run("mytool", findings, "", lambda rc: rc >= 2).strip(), "[]")
@@ -64,6 +68,10 @@ class Bench(unittest.TestCase):
             with self.assertRaises(linters.LinterError, msg=bad):
                 linters._parse(bad, lambda d: 1, "c", "m", "x")
         self.assertEqual(linters._parse("[]", lambda d: 1, "c", "m", "x"), [])
+        got = linters._parse('[{"line": 3, "code": "X1", "message": "m"}]', lambda d: d["line"], "code", "message", "x")
+        self.assertEqual(got, [Finding(3, "X1: m")])          # non-empty list is parsed correctly
+        with self.assertRaises(linters.LinterError):          # a list item missing a key
+            linters._parse('[{"line": 3}]', lambda d: d["line"], "code", "message", "x")
 
 
 if __name__ == "__main__":

@@ -14,3 +14,9 @@ Review of PR #1 (commit bd038d9): 2 warnings, both used.
 - The exit-status test used a command with empty stdout, so it passed even if the exit code were ignored: it now uses a non-zero exit with valid output, and I checked that it fails when `_run` ignores the exit code.
 
 Fixed in d6fb682.
+
+## Third review (commit 84e6862): 3 more warnings, all used
+
+- `_run` dropped stdout when a tool failed with empty stderr: the error now includes it.
+- The linter test looped over `available()` and could pass with no linters: it now skips explicitly.
+- The parser tests never passed a non-empty list: added a valid-list case and a missing-key case.

@@ -38,11 +38,24 @@ class Bench(unittest.TestCase):
         self.assertEqual(kappa([1, 0, 1, 0], [1, 0, 1, 0]), 1.0)
 
 
-    def test_linters_run_if_installed(self):
+    def test_linters_catch_known_bugs_and_stay_quiet_on_clean(self):
         from bench import linters
         for name in linters.available():
-            self.assertIn(name, self.res)
-            self.assertEqual(self.res[name]["c07_clean_loop"]["fp"], 0, name)
+            r = self.res[name]
+            self.assertEqual(r["c07_clean_loop"]["fp"], 0, name)
+            # A reviewer that always returns [] must fail here.
+            for case_id in ("c02_mutable_default", "c04_swallowed_exception", "c06_is_literal"):
+                self.assertTrue(r[case_id]["located"], f"{name} missed {case_id}")
+
+    def test_linter_failure_is_an_error_not_an_empty_list(self):
+        import sys
+        from bench import linters
+        with self.assertRaises(linters.LinterError):          # non-zero exit
+            linters._run([sys.executable, "-m", "x"], "", lambda rc: True)
+        with self.assertRaises(linters.LinterError):          # exit 0 but no output
+            linters._run([sys.executable, "-c", "pass"], "", lambda rc: False)
+        with self.assertRaises(linters.LinterError):          # garbage output
+            linters._parse("not json", lambda d: 1, "c", "m", "x")
 
 
 if __name__ == "__main__":

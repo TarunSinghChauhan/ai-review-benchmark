@@ -1,0 +1,1 @@
+{"category": "boundary", "bug_lines": [2], "fix": {"line": 2, "replacement": "    return age >= 18"}}

@@ -1,0 +1,1 @@
+{"category": "mutable-default", "bug_lines": [1], "fix": {"line": 1, "replacement": "def add_tag(tag, tags=None):\n    tags = [] if tags is None else tags"}}

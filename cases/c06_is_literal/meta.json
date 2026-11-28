@@ -1,0 +1,1 @@
+{"category": "identity-vs-equality", "bug_lines": [2], "fix": {"line": 2, "replacement": "    return role == \"admin\""}}

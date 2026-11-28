@@ -1,0 +1,1 @@
+{"category": "null-handling", "bug_lines": [2], "fix": {"line": 2, "replacement": "    if not name:\n        return \"\"\n    return \"\".join(p[0].upper() for p in name.split())"}}

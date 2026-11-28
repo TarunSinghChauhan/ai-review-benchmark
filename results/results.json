@@ -1,0 +1,435 @@
+{
+  "summary": {
+    "null": {
+      "recall_located": 0.0,
+      "recall_verified": 0.0,
+      "precision": null,
+      "false_positive_lines": 0,
+      "findings": 0
+    },
+    "oracle": {
+      "recall_located": 1.0,
+      "recall_verified": 1.0,
+      "precision": 1.0,
+      "false_positive_lines": 0,
+      "findings": 7
+    },
+    "regex_heuristic": {
+      "recall_located": 0.5714285714285714,
+      "recall_verified": 0.0,
+      "precision": 0.6666666666666666,
+      "false_positive_lines": 2,
+      "findings": 6
+    },
+    "ast_lint": {
+      "recall_located": 0.42857142857142855,
+      "recall_verified": 0.42857142857142855,
+      "precision": 1.0,
+      "false_positive_lines": 0,
+      "findings": 3
+    }
+  },
+  "agreement": [
+    {
+      "pair": [
+        "regex_heuristic",
+        "ast_lint"
+      ],
+      "kappa_caught": 0.15999999999999995,
+      "jaccard_flagged_lines": 0.2857142857142857
+    }
+  ],
+  "per_case": {
+    "null": {
+      "c01_off_by_one": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c02_mutable_default": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c03_boundary": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c04_swallowed_exception": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c05_none_handling": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c06_is_literal": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c07_clean_loop": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c08_int_division": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      }
+    },
+    "oracle": {
+      "c01_off_by_one": {
+        "located": true,
+        "verified": true,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 3,
+            "message": "oracle",
+            "replacement": "    for i in range(len(xs)):"
+          }
+        ]
+      },
+      "c02_mutable_default": {
+        "located": true,
+        "verified": true,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 1,
+            "message": "oracle",
+            "replacement": "def add_tag(tag, tags=None):\n    tags = [] if tags is None else tags"
+          }
+        ]
+      },
+      "c03_boundary": {
+        "located": true,
+        "verified": true,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 2,
+            "message": "oracle",
+            "replacement": "    return age >= 18"
+          }
+        ]
+      },
+      "c04_swallowed_exception": {
+        "located": true,
+        "verified": true,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 8,
+            "message": "oracle",
+            "replacement": "        raise"
+          }
+        ]
+      },
+      "c05_none_handling": {
+        "located": true,
+        "verified": true,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 2,
+            "message": "oracle",
+            "replacement": "    if not name:\n        return \"\"\n    return \"\".join(p[0].upper() for p in name.split())"
+          }
+        ]
+      },
+      "c06_is_literal": {
+        "located": true,
+        "verified": true,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 2,
+            "message": "oracle",
+            "replacement": "    return role == \"admin\""
+          }
+        ]
+      },
+      "c07_clean_loop": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c08_int_division": {
+        "located": true,
+        "verified": true,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 2,
+            "message": "oracle",
+            "replacement": "    return part / whole * 100"
+          }
+        ]
+      }
+    },
+    "regex_heuristic": {
+      "c01_off_by_one": {
+        "located": true,
+        "verified": false,
+        "caught": true,
+        "n_findings": 2,
+        "tp": 1,
+        "fp": 1,
+        "findings": [
+          {
+            "line": 3,
+            "message": "Loop starts at 1; possible off-by-one",
+            "replacement": null
+          },
+          {
+            "line": 5,
+            "message": "Division: check zero divisor and int/float semantics",
+            "replacement": null
+          }
+        ]
+      },
+      "c02_mutable_default": {
+        "located": true,
+        "verified": false,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 1,
+            "message": "Possible mutable default or shared state",
+            "replacement": null
+          }
+        ]
+      },
+      "c03_boundary": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c04_swallowed_exception": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c05_none_handling": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c06_is_literal": {
+        "located": true,
+        "verified": false,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 2,
+            "message": "'is' against a literal",
+            "replacement": null
+          }
+        ]
+      },
+      "c07_clean_loop": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 1,
+        "tp": 0,
+        "fp": 1,
+        "findings": [
+          {
+            "line": 3,
+            "message": "Index loop; prefer direct iteration",
+            "replacement": null
+          }
+        ]
+      },
+      "c08_int_division": {
+        "located": true,
+        "verified": false,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 2,
+            "message": "Floor division truncates; intended?",
+            "replacement": null
+          }
+        ]
+      }
+    },
+    "ast_lint": {
+      "c01_off_by_one": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c02_mutable_default": {
+        "located": true,
+        "verified": true,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 1,
+            "message": "Mutable default for 'tags' is shared across calls",
+            "replacement": "def add_tag(tag, tags=None):\n    tags = [] if tags is None else tags"
+          }
+        ]
+      },
+      "c03_boundary": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c04_swallowed_exception": {
+        "located": true,
+        "verified": true,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 8,
+            "message": "Exception swallowed silently",
+            "replacement": "        raise"
+          }
+        ]
+      },
+      "c05_none_handling": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c06_is_literal": {
+        "located": true,
+        "verified": true,
+        "caught": true,
+        "n_findings": 1,
+        "tp": 1,
+        "fp": 0,
+        "findings": [
+          {
+            "line": 2,
+            "message": "Identity comparison with a literal; use ==",
+            "replacement": "    return role == \"admin\""
+          }
+        ]
+      },
+      "c07_clean_loop": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      },
+      "c08_int_division": {
+        "located": false,
+        "verified": false,
+        "caught": false,
+        "n_findings": 0,
+        "tp": 0,
+        "fp": 0,
+        "findings": []
+      }
+    }
+  }
+}
